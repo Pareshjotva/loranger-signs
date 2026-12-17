@@ -12,7 +12,7 @@ type Props = {
 
 export function PageShell({ children }: Props) {
   return (
-    <div className="flex min-h-full flex-col bg-[color:var(--bg)] text-[color:var(--fg)]">
+    <div className="site-shell flex min-h-full flex-col bg-[color:var(--bg)] text-[color:var(--fg)]">
       <LogoIntro />
       <HeaderClassic />
       <main className="theme-page flex-1">{children}</main>
