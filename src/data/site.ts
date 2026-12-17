@@ -139,11 +139,36 @@ export const projects = [
 ];
 
 export const process = [
-  { step: "01", title: "Discover", body: "Site visit, brief, lifestyle mapping, and constraints." },
-  { step: "02", title: "Compose", body: "Layouts, material boards, and mood studies." },
-  { step: "03", title: "Refine", body: "Client reviews, lighting tests, and detailing." },
-  { step: "04", title: "Craft", body: "Procurement, fabrication, and install coordination." },
-  { step: "05", title: "Reveal", body: "Styling, photography, and care guides at handover." },
+  {
+    step: "01",
+    title: "Discover",
+    body: "Site visit, brief, lifestyle mapping, and constraints.",
+    image: images.hallway,
+  },
+  {
+    step: "02",
+    title: "Compose",
+    body: "Layouts, material boards, and mood studies.",
+    image: images.detail2,
+  },
+  {
+    step: "03",
+    title: "Refine",
+    body: "Client reviews, lighting tests, and detailing.",
+    image: images.detail4,
+  },
+  {
+    step: "04",
+    title: "Craft",
+    body: "Procurement, fabrication, and install coordination.",
+    image: images.detail6,
+  },
+  {
+    step: "05",
+    title: "Reveal",
+    body: "Styling, photography, and care guides at handover.",
+    image: images.heroDining,
+  },
 ];
 
 export const clients = [
@@ -163,18 +188,21 @@ export const testimonials = [
       "Loranger turned our lobby into a quiet landmark. Guests notice the materials before they notice the logo.",
     author: "Elena Vale",
     role: "Creative Director, Maison Vale",
+    image: images.heroLobby,
   },
   {
     quote:
       "Clear process, beautiful boards, and a finished home that feels authored — not assembled.",
     author: "Marcus Chen",
     role: "Founder, Atelier North",
+    image: images.heroDining,
   },
   {
     quote:
       "Professional from first visit to install. Our kitchen and living rooms finally work as one.",
     author: "Priya & Adam Cole",
     role: "Homeowners, Harbor Loft",
+    image: images.heroLiving,
   },
 ];
 

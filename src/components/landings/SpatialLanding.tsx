@@ -80,12 +80,17 @@ export function SpatialLanding() {
       </section>
 
       <section id="process" className="px-4 py-20 sm:px-6">
-        <div className="mx-auto flex max-w-7xl flex-col gap-6 lg:flex-row">
+        <div className="mx-auto flex max-w-7xl flex-col gap-5 lg:flex-row">
           {process.map((step) => (
-            <div key={step.step} className="flex-1 border-t border-black/15 pt-5">
-              <p className="text-xs text-black/35">{step.step}</p>
-              <h3 className="mt-2 text-sm tracking-[0.12em] uppercase">{step.title}</h3>
-              <p className="mt-2 text-sm text-black/55">{step.body}</p>
+            <div key={step.step} className="flex-1 overflow-hidden border border-black/10">
+              <div className="relative aspect-[4/3]">
+                <Image src={step.image} alt={step.title} fill className="object-cover" sizes="20vw" />
+              </div>
+              <div className="border-t border-black/10 p-4">
+                <p className="text-xs text-black/35">{step.step}</p>
+                <h3 className="mt-2 text-sm tracking-[0.12em] uppercase">{step.title}</h3>
+                <p className="mt-2 text-sm text-black/55">{step.body}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -94,11 +99,16 @@ export function SpatialLanding() {
       <ClientsRow />
 
       <section id="testimonials" className="px-4 py-20 sm:px-6">
-        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-3">
           {testimonials.map((t) => (
-            <blockquote key={t.author} className="border border-black/10 p-6">
-              <p className="text-base leading-relaxed text-black/70">“{t.quote}”</p>
-              <footer className="mt-5 text-xs tracking-[0.12em] uppercase text-black/40">{t.author}</footer>
+            <blockquote key={t.author} className="overflow-hidden border border-black/10">
+              <div className="relative aspect-[16/10]">
+                <Image src={t.image} alt="" fill className="object-cover" sizes="33vw" />
+              </div>
+              <div className="p-6">
+                <p className="text-base leading-relaxed text-black/70">“{t.quote}”</p>
+                <footer className="mt-5 text-xs tracking-[0.12em] uppercase text-black/40">{t.author}</footer>
+              </div>
             </blockquote>
           ))}
         </div>

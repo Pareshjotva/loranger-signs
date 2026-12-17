@@ -117,12 +117,17 @@ export function GalleryLanding() {
       <section id="process" className="border-t border-black/8 bg-[#f7f7f7] px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-3xl font-medium tracking-tight">How we work</h2>
-          <div className="mt-10 grid gap-6 sm:grid-cols-5">
+          <div className="mt-10 grid gap-5 sm:grid-cols-5">
             {process.map((step) => (
-              <div key={step.step}>
-                <p className="text-xs text-black/35">{step.step}</p>
-                <h3 className="mt-2 text-sm font-medium tracking-[0.08em] uppercase">{step.title}</h3>
-                <p className="mt-2 text-sm text-black/55">{step.body}</p>
+              <div key={step.step} className="overflow-hidden bg-white">
+                <div className="relative aspect-[4/3]">
+                  <Image src={step.image} alt={step.title} fill className="object-cover" sizes="20vw" />
+                </div>
+                <div className="p-4">
+                  <p className="text-xs text-black/35">{step.step}</p>
+                  <h3 className="mt-2 text-sm font-medium tracking-[0.08em] uppercase">{step.title}</h3>
+                  <p className="mt-2 text-sm text-black/55">{step.body}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -134,9 +139,14 @@ export function GalleryLanding() {
           <h2 className="text-3xl font-medium tracking-tight">Client reviews</h2>
           <div className="mt-10 flex gap-4 overflow-x-auto pb-4">
             {testimonials.map((t) => (
-              <article key={t.author} className="min-w-[280px] max-w-sm border border-black/10 bg-[#fafafa] p-6">
-                <p className="text-base leading-relaxed text-black/70">“{t.quote}”</p>
-                <p className="mt-5 text-xs tracking-[0.14em] uppercase text-black/40">{t.author}</p>
+              <article key={t.author} className="min-w-[280px] max-w-sm overflow-hidden border border-black/10 bg-[#fafafa]">
+                <div className="relative aspect-[16/10]">
+                  <Image src={t.image} alt="" fill className="object-cover" sizes="280px" />
+                </div>
+                <div className="p-6">
+                  <p className="text-base leading-relaxed text-black/70">“{t.quote}”</p>
+                  <p className="mt-5 text-xs tracking-[0.14em] uppercase text-black/40">{t.author}</p>
+                </div>
               </article>
             ))}
           </div>

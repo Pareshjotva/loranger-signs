@@ -59,8 +59,11 @@ export function EditorialLanding() {
           <h2 className="font-[family-name:var(--font-display)] text-3xl">Services index</h2>
           <ul className="mt-8 divide-y divide-black/10">
             {services.map((s, i) => (
-              <li key={s.title} className="grid gap-2 py-5 sm:grid-cols-[4rem_1fr_1.5fr]">
+              <li key={s.title} className="grid items-center gap-4 py-5 sm:grid-cols-[5rem_6rem_1fr_1.4fr]">
                 <span className="text-black/30">0{i + 1}</span>
+                <div className="relative aspect-square overflow-hidden">
+                  <Image src={s.image} alt="" fill className="object-cover" sizes="96px" />
+                </div>
                 <span className="text-sm tracking-[0.12em] uppercase">{s.title}</span>
                 <span className="text-sm text-black/55">{s.body}</span>
               </li>
@@ -70,14 +73,19 @@ export function EditorialLanding() {
       </section>
 
       <section id="process" className="px-4 py-20 sm:px-6">
-        <div className="mx-auto max-w-5xl space-y-6">
+        <div className="mx-auto max-w-5xl space-y-8">
           <h2 className="font-[family-name:var(--font-display)] text-3xl">Chapters</h2>
           {process.map((step) => (
-            <div key={step.step} className="flex gap-6 border-l-2 border-black/15 pl-6">
-              <span className="text-2xl text-black/25">{step.step}</span>
-              <div>
-                <h3 className="text-sm tracking-[0.14em] uppercase">{step.title}</h3>
-                <p className="mt-2 text-sm text-black/55">{step.body}</p>
+            <div key={step.step} className="grid gap-5 border-l-2 border-black/15 pl-6 sm:grid-cols-[9rem_1fr] sm:items-center">
+              <div className="relative aspect-[4/3] overflow-hidden">
+                <Image src={step.image} alt={step.title} fill className="object-cover" sizes="180px" />
+              </div>
+              <div className="flex gap-5">
+                <span className="text-2xl text-black/25">{step.step}</span>
+                <div>
+                  <h3 className="text-sm tracking-[0.14em] uppercase">{step.title}</h3>
+                  <p className="mt-2 text-sm text-black/55">{step.body}</p>
+                </div>
               </div>
             </div>
           ))}
@@ -87,11 +95,18 @@ export function EditorialLanding() {
       <ClientsRow />
 
       <section id="testimonials" className="px-4 py-20 sm:px-6">
-        <div className="mx-auto max-w-3xl space-y-10">
+        <div className="mx-auto max-w-5xl space-y-10">
           {testimonials.map((t) => (
-            <FadeIn key={t.author}>
-              <p className="font-[family-name:var(--font-display)] text-2xl leading-snug sm:text-3xl">“{t.quote}”</p>
-              <p className="mt-4 text-xs tracking-[0.16em] uppercase text-black/40">{t.author}</p>
+            <FadeIn key={t.author} className="grid items-center gap-6 sm:grid-cols-[12rem_1fr]">
+              <div className="relative aspect-[4/5] overflow-hidden">
+                <Image src={t.image} alt="" fill className="object-cover" sizes="200px" />
+              </div>
+              <div>
+                <p className="font-[family-name:var(--font-display)] text-2xl leading-snug sm:text-3xl">
+                  “{t.quote}”
+                </p>
+                <p className="mt-4 text-xs tracking-[0.16em] uppercase text-black/40">{t.author}</p>
+              </div>
             </FadeIn>
           ))}
         </div>

@@ -62,12 +62,19 @@ export function BlueprintLanding() {
       <section id="services" className="border-t border-black/8 bg-[#f7f7f7] px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-xs tracking-[0.28em] uppercase text-black/45">Services</h2>
-          <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {services.map((s) => (
-              <article key={s.title} className="border-t border-black/15 pt-5">
-                <h3 className="text-sm tracking-[0.14em] uppercase">{s.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-black/55">{s.body}</p>
-              </article>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {services.map((s, i) => (
+              <FadeIn key={s.title} delay={i * 0.04}>
+                <article className="overflow-hidden border border-black/10 bg-white">
+                  <div className="relative aspect-[16/10]">
+                    <Image src={s.image} alt={s.title} fill className="object-cover" sizes="33vw" />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-sm tracking-[0.14em] uppercase">{s.title}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-black/55">{s.body}</p>
+                  </div>
+                </article>
+              </FadeIn>
             ))}
           </div>
         </div>
@@ -76,9 +83,12 @@ export function BlueprintLanding() {
       <section id="process" className="border-t border-black/8 px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <h2 className="text-xs tracking-[0.28em] uppercase text-black/45">Process</h2>
-          <div className="mt-12 grid gap-8 sm:grid-cols-5">
+          <div className="mt-12 grid gap-5 sm:grid-cols-5">
             {process.map((step) => (
               <div key={step.step}>
+                <div className="relative mb-4 aspect-[4/3] overflow-hidden bg-[#eee]">
+                  <Image src={step.image} alt={step.title} fill className="object-cover" sizes="20vw" />
+                </div>
                 <p className="text-xs tracking-[0.2em] text-black/35">{step.step}</p>
                 <h3 className="mt-2 text-sm tracking-[0.14em] uppercase">{step.title}</h3>
                 <p className="mt-2 text-sm text-black/55">{step.body}</p>

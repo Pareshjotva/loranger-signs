@@ -59,10 +59,13 @@ export function MaterialsLanding() {
             <p className="mt-5 text-base text-black/60">{site.description}</p>
             <div className="mt-8 space-y-4">
               {process.map((step) => (
-                <div key={step.step} className="flex gap-4 border-t border-black/10 pt-4">
-                  <span className="text-xs text-black/35">{step.step}</span>
+                <div key={step.step} className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-black/10 pt-4">
+                  <div className="relative aspect-square overflow-hidden">
+                    <Image src={step.image} alt="" fill className="object-cover" sizes="72px" />
+                  </div>
                   <div>
-                    <h3 className="text-sm tracking-[0.12em] uppercase">{step.title}</h3>
+                    <p className="text-xs text-black/35">{step.step}</p>
+                    <h3 className="mt-1 text-sm tracking-[0.12em] uppercase">{step.title}</h3>
                     <p className="mt-1 text-sm text-black/55">{step.body}</p>
                   </div>
                 </div>
@@ -113,9 +116,14 @@ export function MaterialsLanding() {
             <h2 className="text-3xl font-medium">Clients say</h2>
             <div className="mt-8 space-y-6">
               {testimonials.map((t) => (
-                <blockquote key={t.author} className="border-l-2 border-black/15 pl-5">
-                  <p className="text-base text-black/70">“{t.quote}”</p>
-                  <footer className="mt-3 text-xs uppercase tracking-[0.12em] text-black/40">{t.author}</footer>
+                <blockquote key={t.author} className="grid grid-cols-[5rem_1fr] gap-4 border-l-2 border-black/15 pl-5">
+                  <div className="relative aspect-square overflow-hidden">
+                    <Image src={t.image} alt="" fill className="object-cover" sizes="80px" />
+                  </div>
+                  <div>
+                    <p className="text-base text-black/70">“{t.quote}”</p>
+                    <footer className="mt-3 text-xs uppercase tracking-[0.12em] text-black/40">{t.author}</footer>
+                  </div>
                 </blockquote>
               ))}
             </div>

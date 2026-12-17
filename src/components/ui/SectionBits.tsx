@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { ClientMark } from "@/components/ClientMarks";
 import { clients, images, testimonials } from "@/data/site";
 
 export function FadeIn({
@@ -65,10 +66,9 @@ export function ClientsRow() {
           {clients.map((c) => (
             <div
               key={c.name}
-              className="flex flex-col items-center justify-center gap-2 border border-[color:var(--border)] bg-[color:var(--panel)] px-2 py-5"
+              className="border border-[color:var(--border)] bg-[color:var(--panel)] px-3 py-6 transition hover:border-[color:var(--fg)]/25"
             >
-              <span className="font-[family-name:var(--font-display)] text-lg opacity-60">{c.mark}</span>
-              <span className="text-center text-[9px] tracking-[0.12em] uppercase opacity-45">{c.name}</span>
+              <ClientMark name={c.name} mark={c.mark} />
             </div>
           ))}
         </div>
@@ -82,16 +82,21 @@ export function TestimonialsBlock() {
     <section id="testimonials" className="bg-[color:var(--bg)] px-4 py-20 sm:px-6">
       <div className="mx-auto max-w-7xl">
         <h2 className="text-xs tracking-[0.28em] uppercase opacity-45">Testimonials</h2>
-        <div className="mt-10 grid gap-8 lg:grid-cols-3">
+        <div className="mt-10 grid gap-6 lg:grid-cols-3">
           {testimonials.map((t, i) => (
             <FadeIn key={t.author} delay={i * 0.06}>
-              <blockquote className="h-full border-t border-[color:var(--border)] pt-6">
-                <p className="text-lg leading-relaxed opacity-80">&ldquo;{t.quote}&rdquo;</p>
-                <footer className="mt-6 text-sm opacity-45">
-                  <span className="block tracking-[0.06em] uppercase">{t.author}</span>
-                  <span className="mt-1 block text-xs">{t.role}</span>
-                </footer>
-              </blockquote>
+              <article className="overflow-hidden border border-[color:var(--border)] bg-[color:var(--panel)]">
+                <div className="relative aspect-[16/10]">
+                  <Image src={t.image} alt="" fill className="object-cover" sizes="33vw" />
+                </div>
+                <blockquote className="p-6">
+                  <p className="text-base leading-relaxed opacity-80">&ldquo;{t.quote}&rdquo;</p>
+                  <footer className="mt-5 text-sm opacity-45">
+                    <span className="block tracking-[0.06em] uppercase">{t.author}</span>
+                    <span className="mt-1 block text-xs">{t.role}</span>
+                  </footer>
+                </blockquote>
+              </article>
             </FadeIn>
           ))}
         </div>

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { clients, images, process, projects, services, site, testimonials } from "@/data/site";
+import { ClientMark } from "@/components/ClientMarks";
 import { FadeIn } from "@/components/ui/SectionBits";
 
 /** Home 6 — Dark photographic gallery showcase */
@@ -77,31 +78,42 @@ export function KineticLanding() {
           <h2 className="font-[family-name:var(--font-display)] text-3xl text-white">Process</h2>
           <div className="mt-10 grid gap-3 sm:grid-cols-5">
             {process.map((step) => (
-              <div key={step.step} className="border border-white/10 p-5">
-                <p className="text-[10px] tracking-[0.2em] uppercase text-white/35">{step.step}</p>
-                <h3 className="mt-3 text-lg text-white">{step.title}</h3>
-                <p className="mt-2 text-xs text-white/45">{step.body}</p>
+              <div key={step.step} className="overflow-hidden border border-white/10">
+                <div className="relative aspect-[4/3]">
+                  <Image src={step.image} alt={step.title} fill className="object-cover" sizes="20vw" />
+                </div>
+                <div className="p-5">
+                  <p className="text-[10px] tracking-[0.2em] uppercase text-white/35">{step.step}</p>
+                  <h3 className="mt-3 text-lg text-white">{step.title}</h3>
+                  <p className="mt-2 text-xs text-white/45">{step.body}</p>
+                </div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      <section id="clients" className="overflow-hidden border-y border-white/10 bg-[#151515] py-8">
-        <div className="flex animate-[marquee_28s_linear_infinite] gap-10 whitespace-nowrap px-4">
+      <section id="clients" className="overflow-hidden border-y border-white/10 bg-[#151515] py-10">
+        <div className="flex animate-[marquee_28s_linear_infinite] gap-6 px-4 text-white">
           {[...clients, ...clients].map((c, i) => (
-            <span key={`${c.name}-${i}`} className="text-sm tracking-[0.28em] uppercase text-white/35">
-              {c.name} ·
-            </span>
+            <div
+              key={`${c.name}-${i}`}
+              className="flex min-w-[140px] items-center justify-center border border-white/10 bg-black/30 px-4 py-5"
+            >
+              <ClientMark name={c.name} mark={c.mark} />
+            </div>
           ))}
         </div>
       </section>
 
       <section id="testimonials" className="px-4 py-20 sm:px-6">
-        <div className="mx-auto max-w-3xl space-y-12">
+        <div className="mx-auto grid max-w-5xl gap-8 sm:grid-cols-3">
           {testimonials.map((t) => (
             <FadeIn key={t.author}>
-              <p className="font-[family-name:var(--font-display)] text-2xl leading-snug text-white sm:text-3xl">
+              <div className="relative mb-5 aspect-[4/5] overflow-hidden">
+                <Image src={t.image} alt="" fill className="object-cover" sizes="33vw" />
+              </div>
+              <p className="font-[family-name:var(--font-display)] text-xl leading-snug text-white">
                 “{t.quote}”
               </p>
               <p className="mt-4 text-xs tracking-[0.16em] uppercase text-white/40">{t.author}</p>
